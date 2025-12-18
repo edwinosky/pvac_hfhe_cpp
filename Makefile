@@ -67,6 +67,8 @@ $(BUILD)/test_ct_safe: $(TESTS)/test_ct_safe.cpp | $(BUILD)
 
 $(BUILD)/test_aes_ctr: $(TESTS)/test_aes_ctr.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -o $@ $<
+solve: solve_bounty.cpp
+    	$(CXX) $(CXXFLAGS) -Iinclude solve_bounty.cpp -o solve
 
 debug: $(BUILD)/test_main_debug
 sanitize: $(BUILD)/test_main_san
@@ -145,3 +147,4 @@ help:
 	@echo "env: PVAC_DBG=0|1|2"
 
 .PHONY: all test test-v test-q test-hg clean help
+
